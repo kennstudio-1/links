@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>rvsh | links</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --main:#ff0033;
+  --glow:0 0 20px #ff0033,0 0 40px #ff003355;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'JetBrains Mono',monospace;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  height:100vh;
+  background:#000;
+  color:var(--main);
+  overflow:hidden;
+}
+
+#boot{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+}
+
+#bootText{
+  font-size:20px;
+  white-space:pre;
+  line-height:1.6;
+  text-shadow:0 0 10px #ff0033;
+  letter-spacing:2px;
+  text-align:center;
+  opacity:1;
+  transition:opacity .25s ease;
+}
+
+#bootText.glitch{
+  animation:glitch 140ms infinite;
+}
+
+@keyframes glitch{
+  0%{transform:translate(0,0)}
+  20%{transform:translate(-1px,1px)}
+  40%{transform:translate(1px,-1px)}
+  60%{transform:translate(-1px,0)}
+  80%{transform:translate(1px,1px)}
+  100%{transform:translate(0,0)}
+}
+
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+.wrapper{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  perspective:1000px;
+}
+
+.card{
+  width:100%;
+  max-width:360px;
+  background:rgba(0,0,0,.85);
+  border:1px solid var(--main);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:var(--glow);
+  backdrop-filter:blur(6px);
+  position:relative;
+  transform-style:preserve-3d;
+  animation:fade 1s forwards;
+  transition: transform 90ms linear;
+  will-change: transform;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1}
+}
+
+.name{
+  font-size:22px;
+  font-weight:700;
+}
+
+.cursor{
+  display:inline-block;
+  width:8px;
+  height:18px;
+  background:var(--main);
+  margin-left:5px;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{50%{opacity:0}}
+
+.tag{
+  margin-top:8px;
+  font-size:13px;
+  opacity:.7;
+  min-height:18px;
+}
+
+.links{
+  margin-top:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.links a{
+  text-decoration:none;
+  color:var(--main);
+  border:1px solid var(--main);
+  padding:12px;
+  border-radius:10px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  transition: box-shadow .18s ease, background .18s ease, transform .18s ease, filter .18s ease;
+  will-change: transform;
+}
+
+.links a:hover{
+  background:#ff003311;
+  box-shadow:var(--glow);
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.links a::after{
+  content:"";
+  position:absolute;
+  top:-120%;
+  left:-20%;
+  width:140%;
+  height:120%;
+  background: linear-gradient(90deg, transparent, #ff003344, transparent);
+  transform: rotate(10deg);
+  opacity:0;
+}
+
+.links a:hover::after{
+  opacity:1;
+  animation: scan 0.7s linear;
+}
+
+@keyframes scan{
+  from{ transform: translateY(0) rotate(10deg); }
+  to{ transform: translateY(220%) rotate(10deg); }
+}
+
+.links a:active{
+  background:#ff003322;
+  box-shadow:var(--glow);
+  transform: translateY(0);
+}
+
+.eye{
+  position:absolute;
+  top:-25px;
+  right:-25px;
+  width:60px;
+  height:60px;
+  background:#fff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:var(--glow);
+  cursor:pointer;
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.eye:hover{
+  transform: scale(1.03);
+  filter: brightness(1.05);
+}
+
+.iris{
+  width:30px;
+  height:30px;
+  background:var(--main);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.pupil{
+  width:12px;
+  height:12px;
+  background:#000;
+  border-radius:50%;
+  transition: transform 60ms linear;
+  will-change: transform;
+}
+
+.alert{
+  position:fixed;
+  top:12px;
+  left:12px;
+  font-size:11px;
+  background:#000;
+  border:1px solid var(--main);
+  padding:8px 12px;
+  border-radius:8px;
+  box-shadow:var(--glow);
+  animation:pulse 1.5s infinite alternate;
+  z-index:20;
+}
+
+@keyframes pulse{from{opacity:.6}to{opacity:1}}
+
+#eyeOverlay{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  z-index:9999;
+}
+
+#eyeOverlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.bigEye{
+  width:230px;
+  height:230px;
+  background:#fff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 80px #ff0033;
+  animation:pulseEye 1.4s infinite alternate;
+}
+
+@keyframes pulseEye{
+  from{transform:scale(1)}
+  to{transform:scale(1.05)}
+}
+
+.bigIris{
+  width:110px;
+  height:110px;
+  background:var(--main);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.bigPupil{
+  width:45px;
+  height:45px;
+  background:#000;
+  border-radius:50%;
+  transition: transform 60ms linear;
+  will-change: transform;
+}
+
+.watchText{
+  margin-top:30px;
+  font-size:20px;
+  letter-spacing:2px;
+  text-shadow:0 0 15px #ff0033;
+  min-height:28px;
+}
+
+#toast{
+  position:fixed;
+  bottom:16px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  font-size:12px;
+  background:#000;
+  border:1px solid var(--main);
+  padding:10px 14px;
+  border-radius:10px;
+  box-shadow:var(--glow);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .18s ease, transform .18s ease;
+  z-index:50;
+}
+
+#toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+@media(max-width:500px){
+  .bigEye{width:170px;height:170px}
+  .bigIris{width:80px;height:80px}
+  .bigPupil{width:30px;height:30px}
+  .watchText{font-size:16px}
+  #bootText{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="boot">
+  <div id="bootText"></div>
+</div>
+
+<div id="eyeOverlay">
+  <div class="bigEye">
+    <div class="bigIris">
+      <div class="bigPupil" id="bigPupil"></div>
+    </div>
+  </div>
+  <div class="watchText" id="watchText"></div>
+</div>
+
+<div class="alert" id="alert">⚠ DEVICE MONITORING ACTIVE</div>
+<div id="toast"></div>
+
+<canvas id="matrix"></canvas>
+
+<div class="wrapper">
+  <div class="card" id="card">
+
+    <div class="eye" id="eyeBtn">
+      <div class="iris">
+        <div class="pupil" id="pupil"></div>
+      </div>
+    </div>
+
+    <div class="name">rvsh<span class="cursor"></span></div>
+    <div class="tag" id="tag"></div>
+
+    <div class="links">
+      <a href="https://github.com/kennstudio-1" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://discord.com/users/693367635567444021" target="_blank" rel="noopener">Discord</a>
+      <a href="https://discord.gg/RzaCDv6uEr" target="_blank" rel="noopener">Discord Channel</a>
+      <a href="https://t.me/kennchik1" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://t.me/hubkenn" target="_blank" rel="noopener">Telegram Channel</a>
+      <a href="https://www.tiktok.com/@rovshan0212?_r=1&_t=ZN-94266KiroTm">Tik Tok</a>
+      <a href="https://www.instagram.com/r.rovshannnn?igsh=enEzc2w1eTN0bGIw&utm_source=qr">Instagram</a>
+      <a href="https://open.spotify.com/user/31ulizmoomohbfhe4v6ft5sl3u2a?si=5930424c9cdf487b" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://s.team/p/hgpd-jmrw/HQHJRFDT" target="_blank" rel="noopener">Steam</a>
+      <a href="https://www.faceit.com/en/players/kennprime" target="_blank" rel="noopener">FACEIT</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const bootText=document.getElementById("bootText");
+
+const introSeq=[
+  {text:"HI", ms:520, glitch:true},
+  {text:"WELCOME", ms:420, glitch:false},
+  {text:"kenn links", ms:360, glitch:true}
+];
+
+let step=0;
+
+function runIntro(){
+  if(step>=introSeq.length){
+    const boot=document.getElementById("boot");
+    boot.style.opacity=0;
+    setTimeout(()=>boot.remove(),220);
+    return;
+  }
+  const s=introSeq[step++];
+  bootText.textContent="";
+  if(s.glitch) bootText.classList.add("glitch"); else bootText.classList.remove("glitch");
+  let i=0;
+  function type(){
+    if(i<=s.text.length){
+      bootText.textContent=s.text.slice(0,i++);
+      setTimeout(type,18);
+    }else{
+      setTimeout(runIntro,s.ms);
+    }
+  }
+  type();
+}
+runIntro();
+
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+const letters="01RVSHCYBER";
+const size=14;
+let cols=0;
+let drops=[];
+
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+  cols=Math.floor(canvas.width/size);
+  drops=Array(cols).fill(1);
+}
+addEventListener("resize",resize);
+resize();
+
+function matrix(){
+  ctx.fillStyle="rgba(0,0,0,.15)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#ff0033";
+  ctx.font=size+"px monospace";
+
+  drops.forEach((y,i)=>{
+    const char=letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(char,i*size,y*size);
+    if(y*size>canvas.height && Math.random()>.98) drops[i]=0;
+    drops[i]++;
+  });
+  requestAnimationFrame(matrix);
+}
+matrix();
+
+const tags=["dark cyber interface","links","meow", "meuw"];
+let t=0,i=0,del=false;
+const tag=document.getElementById("tag");
+
+function tagLoop(){
+  const text=tags[t];
+  if(!del){
+    tag.textContent=text.slice(0,i++);
+    if(i>text.length+10) del=true;
+  }else{
+    tag.textContent=text.slice(0,i--);
+    if(i<0){ del=false; t=(t+1)%tags.length; }
+  }
+  setTimeout(tagLoop,80);
+}
+tagLoop();
+
+const card=document.getElementById("card");
+const pupil=document.getElementById("pupil");
+
+let targetRX=0, targetRY=0;
+let currentRX=0, currentRY=0;
+
+let targetPX=0, targetPY=0;
+let currentPX=0, currentPY=0;
+
+function lerp(a,b,t){ return a + (b-a)*t; }
+
+document.addEventListener("pointermove",(e)=>{
+  const x=e.clientX/window.innerWidth - .5;
+  const y=e.clientY/window.innerHeight - .5;
+
+  const maxTilt = window.innerWidth < 520 ? 10 : 20;
+  targetRY = x * maxTilt;
+  targetRX = -y * maxTilt;
+
+  const r=pupil.parentElement.getBoundingClientRect();
+  const px=e.clientX - (r.left + r.width/2);
+  const py=e.clientY - (r.top + r.height/2);
+  targetPX = px/12;
+  targetPY = py/12;
+},{passive:true});
+
+function tiltAnim(){
+  currentRY = lerp(currentRY, targetRY, 0.14);
+  currentRX = lerp(currentRX, targetRX, 0.14);
+  card.style.transform = `rotateY(${currentRY}deg) rotateX(${currentRX}deg)`;
+
+  currentPX = lerp(currentPX, targetPX, 0.22);
+  currentPY = lerp(currentPY, targetPY, 0.22);
+  pupil.style.transform = `translate(${currentPX}px, ${currentPY}px)`;
+
+  requestAnimationFrame(tiltAnim);
+}
+tiltAnim();
+
+const eyeBtn=document.getElementById("eyeBtn");
+const overlay=document.getElementById("eyeOverlay");
+const watch=document.getElementById("watchText");
+const bigPupil=document.getElementById("bigPupil");
+
+let msg="I AM WATCHING YOU";
+let ind=0;
+
+function typeEye(){
+  if(ind<msg.length){
+    watch.textContent+=msg[ind++];
+    setTimeout(typeEye,70);
+  }
+}
+
+eyeBtn.onclick=()=>{
+  overlay.classList.add("active");
+  watch.textContent="";
+  ind=0;
+  typeEye();
+  if(navigator.vibrate) navigator.vibrate([60,40,60]);
+};
+
+overlay.onclick=()=>{
+  overlay.classList.remove("active");
+};
+
+overlay.addEventListener("pointermove",(e)=>{
+  const x=e.clientX-innerWidth/2;
+  const y=e.clientY-innerHeight/2;
+  bigPupil.style.transform=`translate(${x/30}px,${y/30}px)`;
+},{passive:true});
+
+const alerts=[
+  "REMOTE ACCESS DETECTED",
+  "CAMERA STREAM ACTIVE",
+  "GPS SIGNAL LOCKED",
+  "DATA CHANNEL OPEN"
+];
+
+const alertBox=document.getElementById("alert");
+setInterval(()=>{
+  alertBox.textContent="⚠ "+alerts[Math.floor(Math.random()*alerts.length)];
+},3500);
+
+const toast=document.getElementById("toast");
+let toastTimer=null;
+
+function showToast(text){
+  toast.textContent=text;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove("show"),1200);
+}
+
+async function copyText(text){
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+    }else{
+      const ta=document.createElement("textarea");
+      ta.value=text;
+      ta.style.position="fixed";
+      ta.style.left="-9999px";
+      ta.style.top="-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+
+document.querySelectorAll("[data-copy]").forEach(a=>{
+  a.addEventListener("click", async (e)=>{
+    e.preventDefault();
+    const val=a.getAttribute("data-copy") || "";
+    const label=a.getAttribute("data-label") || "Copied";
+    const ok=await copyText(val);
+    showToast(ok ? `${label}: copied` : "Copy failed");
+  });
+});
+</script>
+
+</body>
+</html>
